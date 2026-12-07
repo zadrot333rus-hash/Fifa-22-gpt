@@ -1,0 +1,36 @@
+РЕЗУЛЬТАТ АНАЛИЗА ПОЛЬЗОВАТЕЛЬСКОЙ ДИАГНОСТИКИ FIFA 22
+
+Найденные таблицы:
+- career_scoutmission: 2 строки
+- career_scouts: 3 строки
+- career_youthplayerattributes: 56 строк
+- career_youthplayerhistory: 1 строка
+- career_youthplayers: 21 строка
+
+Поля:
+career_scoutmission:
+  returningdate, scoutid, playertype, nationality, durationid
+career_scouts:
+  experience, scoutid, firstname, lastname, state, nationality, knowledge, regionid
+career_youthplayers:
+  playertype, potentialvariance, monthsinsquad, playertier, swinglowpotential, playerid
+career_youthplayerhistory:
+  goals, appearances, playerid
+career_youthplayerattributes:
+  attribute fields only; no playerid field was returned.
+
+Снимок миссий:
+- scoutid=1, returningdate=20220823, playertype=2, durationid=2, nationality=21
+- scoutid=2, returningdate=20220801, playertype=2, durationid=0, nationality=34
+
+Скауты:
+- scoutid=0: Niels Groß, experience=4, knowledge=3, state=0
+- scoutid=1: Eike Otto, experience=4, knowledge=4, state=0
+- scoutid=2: Marius Kohler, experience=4, knowledge=4, state=0
+
+Ограничения интерпретации:
+- Для scoutmission enum-кодов playertype, durationid и nationality пока нет подтверждённой карты; экспорт сохраняет исходные значения без перевода.
+- В текущем снимке нет отдельной youth/scout report table среди таблиц, найденных по именам youth/scout/academy.
+- career_youthplayers представляет игроков, уже привязанных к академии; их playerid можно связать с основной таблицей players.
+- career_youthplayerattributes не содержит playerid; нельзя приписать 56 строк конкретным кандидатам.
+- Community script list_regens.lua использует playerid >= 280000 для выгрузки сгенерированных игроков. В WAM они вынесены в отдельный пул и не объявляются активными отчётами.

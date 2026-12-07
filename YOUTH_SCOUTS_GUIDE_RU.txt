@@ -1,0 +1,41 @@
+МОЛОДЁЖНАЯ АКАДЕМИЯ FIFA 22 — WAM v0.4
+
+ЧТО ВЫЯСНЕНО ИЗ ДИАГНОСТИКИ ТВОЕЙ КАРЬЕРЫ
+- career_scouts: 3 скаута.
+- career_scoutmission: 2 текущие миссии.
+- career_youthplayers: 21 игрок уже в академии.
+- career_youthplayerhistory: 1 строка истории в снимке.
+- career_youthplayerattributes: 56 строк без playerid; это НЕ 56 отдельных кандидатов.
+- Отдельная таблица активного scout report среди youth/scout/academy таблиц не обнаружена.
+
+КАК ПОЛУЧАТЬ ПОЛНУЮ ВЫГРУЗКУ
+1. Запусти FIFA 22 и загрузи Manager Career.
+2. F11 -> Lua Engine.
+3. Открой/вставь lua/youth_full_export.lua.
+4. Execute.
+5. На Рабочем столе появятся WOLFSBURG_AI_YOUTH_ACADEMY.csv, WOLFSBURG_AI_GENERATED_POOL.csv, WOLFSBURG_AI_SCOUTS.csv, WOLFSBURG_AI_SCOUT_MISSIONS.csv, WOLFSBURG_AI_YOUTH_ATTRIBUTE_ROWS.csv, WOLFSBURG_AI_YOUTH_HISTORY.csv и WOLFSBURG_AI_YOUTH_META.csv.
+6. В WAM нажми «Импорт полной выгрузки молодёжки».
+
+КАК ЧИТАТЬ РЕЗУЛЬТАТЫ
+- «Текущая академия» — игроки из career_youthplayers, присоединённые к основной таблице players по playerid. Это уже игроки академии.
+- «Сгенерированные игроки DB» — игроки из players с ID >= 280000. Это дополнительный пул. Он может содержать regen/созданных игроков и НЕ гарантирует наличие кандидата в текущем активном отчёте скаута.
+- `career_youthplayerattributes` экспортируется отдельно, поскольку таблица не содержит playerid и не может быть присоединена к конкретному кандидату по полученной схеме.
+- Числовые enum-коды страны, типа игрока и длительности миссии показываются без перевода до появления проверенного справочника.
+- WAM создаёт WOLFSBURG_AI_SCOUT_ASSIGNMENT_PLAN.csv: свободным считается скаут, для которого в career_scoutmission не нашлась строка. План не отправляет скаута в игру.
+
+ЧТО МОЖНО СДЕЛАТЬ С ПОМОЩЬЮ COMMUNITY CHEAT TABLE
+В FIFA 22 CM Cheat Table xAranaktu описаны Youth Academy функции: Hire Scouts, Send scout to any country, Generate new report, Reveal Ovr & Pot, Allow multiple scouts in the same country. Это отдельный инструмент Cheat Engine, не Live Editor Lua API.
+
+Документация говорит, что Generate new report требует загруженную Manager Career, минимум одного скаута на миссии и свободные места в отчёте; лимит одного отчёта — 15 игроков. Некоторые действия имеют ненулевой риск для сохранения. Поэтому WAM не запускает эти скрипты автоматически.
+
+Для реального активного отчёта:
+1. Используй игровое меню или совместимую Cheat Table, чтобы отправить скаута.
+2. Создай/дождись отчёта.
+3. Используй Reveal Ovr & Pot, если хочешь видеть эти значения.
+4. Проверь кандидата в игровом отчёте.
+5. Если он попал в players DB, новый youth_full_export.lua включит его в generated pool. Если нет — экспортируй отчёт вручную в CSV-шаблон приложения.
+6. Подписание в академию подтверждай сам.
+
+Официальное руководство:
+https://github-wiki-see.page/m/xAranaktu/FIFA-22-CM-Cheat-Table/wiki/youth-academy
+https://github.com/xAranaktu/FIFA-22-CM-Cheat-Table

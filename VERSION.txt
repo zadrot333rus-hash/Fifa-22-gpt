@@ -1,0 +1,5 @@
+Wolfsburg AI Manager v0.5
+Fix: Windows BAT uses ASCII-only commands and CRLF line endings.
+Fix: Youth importer filters placeholder/unlinked rows and does not invent missing ages.
+Add: generated youth shortlist CSV and user-specific academy review.
+Safety: no career-save writes; no automatic signings/transfers/scout assignment.
